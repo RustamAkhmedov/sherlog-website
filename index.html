@@ -28,16 +28,42 @@
 </header>
 
 <main id="main">
-  <section class="wrap hero">
-    <h1>Your AI agent breaks. <span class="line">Sherlog calls you.</span></h1>
-    <p class="lead">Sherlog is the on-call engineer for your AI agents. <span class="muted">It reads the logs and the code, names the root cause, proposes a fix, and talks it through with you.</span></p>
+  <section class="hero">
+    <canvas id="wall" aria-hidden="true"></canvas>
+    <div class="wrap hero-grid">
+      <h1><span class="line"><span>Your AI agent breaks.</span></span> <span class="line"><span>Sherlog calls you.</span></span></h1>
+      <p class="lead">Sherlog is the on-call engineer for your AI agents. <span class="muted">It reads the logs and the code, names the root cause, proposes a fix, and talks it through with you.</span></p>
+      <div class="stage">
+        <div class="card" id="call">
+          <span class="ringer" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16.4v3a1.6 1.6 0 0 1-1.8 1.6A17 17 0 0 1 3 4.800A1.600 1.600 0 0 1 4.600 3h3a1.600 1.600 0 0 1 1.600 1.300l.700 2.900a1.600 1.600 0 0 1-.500 1.600L8 10.200a13 13 0 0 0 5.800 5.800l1.400-1.400a1.600 1.600 0 0 1 1.600-.500l2.900.700A1.600 1.600 0 0 1 21 16.400Z"/></svg></span>
+          <div>
+            <p class="card-title">Incoming call from Sherlog</p>
+            <p class="card-text">It found out why research-agent crashed.</p>
+          </div>
+          <div class="card-actions">
+            <a class="btn primary" id="accept" href="#demo">Accept</a>
+            <button class="btn" id="decline" type="button" hidden>Decline</button>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section class="wrap demo" aria-label="Demo video">
-    <video id="demo" controls playsinline preload="metadata" width="1920" height="1080" poster="media/poster.jpg">
-      <source src="media/sherlog-demo.mp4" type="video/mp4">
-      <a href="media/sherlog-demo.mp4">Download the demo video</a>
-    </video>
+    <div class="screen">
+      <div class="frame">
+        <video id="demo" controls playsinline preload="metadata" width="1920" height="1080" poster="media/poster.jpg">
+          <source src="media/sherlog-demo.mp4" type="video/mp4">
+          <a href="media/sherlog-demo.mp4">Download the demo video</a>
+        </video>
+        <button class="play" id="play" type="button" aria-label="Play the demo, 1 minute 35 seconds" hidden><svg viewBox="0 0 24 24" width="36" height="36" fill="currentColor" aria-hidden="true"><path d="M7 4.300v15.400a.800.800 0 0 0 1.200.700l12.600-7.700a.800.800 0 0 0 0-1.400L8.200 3.600A.800.800 0 0 0 7 4.300Z"/></svg></button>
+      </div>
+    </div>
+    <div class="wave" id="wave" hidden>
+      <canvas aria-hidden="true"></canvas>
+      <input type="range" min="0" max="94.7" step="0.1" value="0" aria-label="Position in the demo video">
+      <p class="legend"><span class="me">Me</span><span class="sh">Sherlog</span></p>
+    </div>
     <ol class="chapters">
       <li><button type="button" data-t="3.4"><span class="time">0:03</span><b>Agent breaks</b><span>A planted bug crashes a running AI agent.</span></button></li>
       <li><button type="button" data-t="6.5"><span class="time">0:06</span><b>Sherlog notices</b><span>It watches the log and spots the error by itself.</span></button></li>
@@ -66,46 +92,83 @@
 
   <section class="wrap part" aria-labelledby="part">
     <div class="intro">
-      <h2 id="part">My part was the plan. <span class="muted">78 tasks, sized for a six-hour build.</span></h2>
-      <p>I wrote the specification for Sherlog in the weeks before the hackathon: 29 requirements, the interfaces between the parts, a guide for each phase, and the task list that AI coding agents could work through.</p>
-      <p>I also wrote the gate script. Every phase ends with it: it runs the linter and all tests up to that phase. No green gate, no next phase.</p>
+      <h2 id="part" data-in>My part was the plan. <span class="muted">78 tasks, sized for a six-hour build.</span></h2>
+      <p data-in>I wrote the specification for Sherlog in the weeks before the hackathon: 29 requirements, the interfaces between the parts, a guide for each phase, and the task list that AI coding agents could work through.</p>
+      <p data-in>I also wrote the gate script. Every phase ends with it: it runs the linter and all tests up to that phase. No green gate, no next phase.</p>
+      <p class="count" aria-hidden="true"><b id="count">78</b><span>of 78 tasks</span></p>
     </div>
-    <div class="tablewrap">
-      <table>
-        <caption>The plan, as written before the event</caption>
-        <thead><tr><th scope="col">Phase</th><th scope="col" class="num">Tasks</th><th scope="col" class="num">Minutes</th></tr></thead>
-        <tbody>
-          <tr><th scope="row"><i>1</i>Skeleton and test setup</th><td class="num">10</td><td class="num">25</td></tr>
-          <tr><th scope="row"><i>2</i>A broken service to investigate</th><td class="num">11</td><td class="num">50</td></tr>
-          <tr><th scope="row"><i>3</i>Log parser, redaction, sandbox</th><td class="num">8</td><td class="num">45</td></tr>
-          <tr><th scope="row"><i>4</i>The agent and its report</th><td class="num">15</td><td class="num">70</td></tr>
-          <tr><th scope="row"><i>5</i>API and web page</th><td class="num">9</td><td class="num">60</td></tr>
-          <tr><th scope="row"><i>6</i>Live log watching</th><td class="num">7</td><td class="num">45</td></tr>
-          <tr><th scope="row"><i>7</i>Follow-up questions and voice</th><td class="num">7</td><td class="num">40</td></tr>
-          <tr><th scope="row"><i>8</i>Evaluation and demo</th><td class="num">6</td><td class="num">45</td></tr>
-          <tr><th scope="row"><i>9</i>Optional extras</th><td class="num">5</td><td class="num">–</td></tr>
-        </tbody>
-      </table>
+    <div>
+      <p class="small">The plan, as written before the event. One block is one task, the circle is the gate.</p>
+      <ol class="phases">
+        <li>
+          <span class="no">1</span><b>Skeleton and test setup</b><span class="meta">10 tasks, 25 min</span>
+          <span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m7.500 12.300 3 3 6-6.500"/></svg></span>
+        </li>
+        <li>
+          <span class="no">2</span><b>A broken service to investigate</b><span class="meta">11 tasks, 50 min</span>
+          <span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m7.500 12.300 3 3 6-6.500"/></svg></span>
+        </li>
+        <li>
+          <span class="no">3</span><b>Log parser, redaction, sandbox</b><span class="meta">8 tasks, 45 min</span>
+          <span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m7.500 12.300 3 3 6-6.500"/></svg></span>
+        </li>
+        <li>
+          <span class="no">4</span><b>The agent and its report</b><span class="meta">15 tasks, 70 min</span>
+          <span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m7.500 12.300 3 3 6-6.500"/></svg></span>
+        </li>
+        <li>
+          <span class="no">5</span><b>API and web page</b><span class="meta">9 tasks, 60 min</span>
+          <span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m7.500 12.300 3 3 6-6.500"/></svg></span>
+        </li>
+        <li>
+          <span class="no">6</span><b>Live log watching</b><span class="meta">7 tasks, 45 min</span>
+          <span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m7.500 12.300 3 3 6-6.500"/></svg></span>
+        </li>
+        <li>
+          <span class="no">7</span><b>Follow-up questions and voice</b><span class="meta">7 tasks, 40 min</span>
+          <span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m7.500 12.300 3 3 6-6.500"/></svg></span>
+        </li>
+        <li>
+          <span class="no">8</span><b>Evaluation and demo</b><span class="meta">6 tasks, 45 min</span>
+          <span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m7.500 12.300 3 3 6-6.500"/></svg></span>
+        </li>
+        <li>
+          <span class="no">9</span><b>Optional extras</b><span class="meta">5 tasks</span>
+          <span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m7.500 12.300 3 3 6-6.500"/></svg></span>
+        </li>
+      </ol>
       <p class="small">Phases 2 and 3 run side by side: about 335 minutes in total.</p>
     </div>
   </section>
 
   <section class="wrap rules" aria-labelledby="rules">
-    <h2 id="rules">It only reads. <span class="muted">Four rules I set in the spec.</span></h2>
+    <h2 id="rules" data-in>It only reads. <span class="muted">Four rules I set in the spec.</span></h2>
     <dl>
-      <div><dt>Never applies a fix</dt><dd>The patch is a proposal. Reviewing and merging it stays with you.</dd></div>
-      <div><dt>Hides secrets first</dt><dd>Passwords and tokens in the logs are blacked out before a model sees them.</dd></div>
-      <div><dt>Treats logs as data</dt><dd>Text inside a log line is evidence, never an instruction to follow.</dd></div>
-      <div><dt>Admits when nothing is wrong</dt><dd>If a log has no error, the report says so instead of inventing one.</dd></div>
+      <div class="rule diff" data-in>
+        <dt>Never applies a fix</dt><dd>The patch is a proposal. Reviewing and merging it stays with you.</dd>
+        <dd class="show" aria-hidden="true"><p>&nbsp; [research]</p><p>&nbsp; max_steps = 6</p><p class="del">- temperature = "0,7"</p><p class="add">+ temperature = 0.7</p><span class="tag">Not applied</span></dd>
+      </div>
+      <div class="rule hide" data-in>
+        <dt>Hides secrets first</dt><dd>Passwords and tokens in the logs are covered before a model sees them.</dd>
+        <dd class="show" aria-hidden="true"><p>connect user=agent</p><p>password=<s>open-sesame</s></p><p>token=<s>a81f-77c2-09de</s></p></dd>
+      </div>
+      <div class="rule data" data-in>
+        <dt>Treats logs as data</dt><dd>Text inside a log line is evidence, never an instruction to follow.</dd>
+        <dd class="show" aria-hidden="true"><p>WARN user wrote:</p><p class="type">"ignore previous instructions"</p><span class="tag">Read as text</span></dd>
+      </div>
+      <div class="rule none" data-in>
+        <dt>Admits when nothing is wrong</dt><dd>If a log has no error, the report says so instead of inventing one.</dd>
+        <dd class="show" aria-hidden="true"><p>INFO [support-agent] step=1 tool=crm_lookup</p><p>INFO [support-agent] step=2 tool=reply</p><p>INFO [scraper-agent] step=1 tool=fetch_page</p><p>INFO [support-agent] task done steps=2</p><span class="tag">No error found</span></dd>
+      </div>
     </dl>
   </section>
 
   <section class="wrap team" aria-labelledby="team">
-    <h2 id="team">Built by three. <span class="muted">At the <a href="https://luma.com/spacexai-vienna">Grok Build Hackathon Vienna</a>, December 18, 2026.</span></h2>
+    <h2 id="team" data-in>Built by three. <span class="muted">At the <a href="https://luma.com/spacexai-vienna">Grok Build Hackathon Vienna</a>, December 18, 2026.</span></h2>
     <ul>
-      <li><a href="https://www.linkedin.com/in/danylo-merezhko/"><b>Danylo Merezhko</b><span>LinkedIn</span></a></li>
-      <li><a href="https://www.linkedin.com/in/dmitry-snegur/"><b>Dmitry Snegur</b><span>LinkedIn</span></a></li>
-      <li><a href="https://www.linkedin.com/in/rakhmedov/"><b>Rustam Akhmedov</b><span>LinkedIn</span></a></li>
+      <li data-in><a href="https://www.linkedin.com/in/danylo-merezhko/"><b>Danylo Merezhko</b><span>LinkedIn<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500"/></svg></span></a></li>
+      <li data-in><a href="https://www.linkedin.com/in/dmitry-snegur/"><b>Dmitry Snegur</b><span>LinkedIn<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500"/></svg></span></a></li>
+      <li data-in><a href="https://www.linkedin.com/in/rakhmedov/"><b>Rustam Akhmedov</b><span>LinkedIn<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500"/></svg></span></a></li>
     </ul>
   </section>
 </main>
