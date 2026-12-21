@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sherlog: the on-call engineer for your AI agents</title>
+<meta name="description" content="When an AI agent breaks, Sherlog reads the logs and the code, names the root cause, proposes a fix and calls you. Watch the 95-second demo.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://rustamakhmedov.github.io/sherlog-website/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Your AI agent breaks. Sherlog calls you.">
+<meta property="og:description" content="Sherlog finds the root cause, proposes a fix and talks it through with you. Built at the Grok Build Hackathon Vienna.">
+<meta property="og:url" content="https://rustamakhmedov.github.io/sherlog-website/">
+<meta property="og:image" content="https://rustamakhmedov.github.io/sherlog-website/media/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="wrap top">
+  <a class="brand" href="./"><img src="favicon.svg" width="28" height="28" alt="">Sherlog</a>
+  <a class="quiet" href="https://rustamakhmedov.github.io/portfolio/">Rustam Akhmedov</a>
+</header>
+
+<main id="main">
+  <section class="wrap hero">
+    <h1>Your AI agent breaks. <span class="line">Sherlog calls you.</span></h1>
+    <p class="lead">Sherlog is the on-call engineer for your AI agents. <span class="muted">It reads the logs and the code, names the root cause, proposes a fix, and talks it through with you.</span></p>
+  </section>
+
+  <section class="wrap demo" aria-label="Demo video">
+    <video id="demo" controls playsinline preload="metadata" width="1920" height="1080" poster="media/poster.jpg">
+      <source src="media/sherlog-demo.mp4" type="video/mp4">
+      <a href="media/sherlog-demo.mp4">Download the demo video</a>
+    </video>
+    <ol class="chapters">
+      <li><button type="button" data-t="3.4"><span class="time">0:03</span><b>Agent breaks</b><span>A planted bug crashes a running AI agent.</span></button></li>
+      <li><button type="button" data-t="6.5"><span class="time">0:06</span><b>Sherlog notices</b><span>It watches the log and spots the error by itself.</span></button></li>
+      <li><button type="button" data-t="12"><span class="time">0:12</span><b>Investigates</b><span>It searches the logs and the code, read-only.</span></button></li>
+      <li><button type="button" data-t="16"><span class="time">0:16</span><b>Root cause and fix</b><span>In this run it took 22 seconds.</span></button></li>
+      <li><button type="button" data-t="17.95"><span class="time">0:18</span><b>Calls you</b><span>You ask what happened, it answers.</span></button></li>
+      <li><button type="button" data-t="63.2"><span class="time">1:03</span><b>Sees your screen</b><span>It checks that you opened the right patch.</span></button></li>
+    </ol>
+    <p class="note">One real run, recorded live. Waiting time is sped up and marked in the video. The voice on the call is mine.</p>
+    <details>
+      <summary>Read the call</summary>
+      <dl class="call">
+        <dt>Me</dt><dd>Hey, I saw our server crashed. Why did it happen?</dd>
+        <dt>Sherlog</dt><dd>Oh, I'm sorry to hear that. Yes, deep research is failing. The agents.toml file has the temperature set to 0,7 with a comma, which is causing a ValueError in _compose because it expects a dot for the decimal.</dd>
+        <dt>Me</dt><dd>So, okay, what can I do now?</dd>
+        <dt>Sherlog</dt><dd>Okay, so we can try resetting the fleet, or I can send the patch over to fix that decimal issue for you. Which one do you prefer?</dd>
+        <dt>Me</dt><dd>Yeah, just send over the patch, please.</dd>
+        <dt>Sherlog</dt><dd>Got it. I've sent the patch URL over to you.</dd>
+        <dt>Me</dt><dd>Okay, let me just share the screen so you can see if it's the right patch. Is that it?</dd>
+        <dt>Sherlog</dt><dd>Yes, I can see the diff right there in the center. It's changing the temperature from 0,7 to 0.7, which is exactly what we need.</dd>
+        <dt>Me</dt><dd>Okay, great, thank you.</dd>
+        <dt>Sherlog</dt><dd>You're welcome. Just hit that Download patch button at the bottom and you should be all set.</dd>
+      </dl>
+    </details>
+  </section>
+
+  <section class="wrap part" aria-labelledby="part">
+    <div class="intro">
+      <h2 id="part">My part was the plan. <span class="muted">78 tasks, sized for a six-hour build.</span></h2>
+      <p>I wrote the specification for Sherlog in the weeks before the hackathon: 29 requirements, the interfaces between the parts, a guide for each phase, and the task list that AI coding agents could work through.</p>
+      <p>I also wrote the gate script. Every phase ends with it: it runs the linter and all tests up to that phase. No green gate, no next phase.</p>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <caption>The plan, as written before the event</caption>
+        <thead><tr><th scope="col">Phase</th><th scope="col" class="num">Tasks</th><th scope="col" class="num">Minutes</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><i>1</i>Skeleton and test setup</th><td class="num">10</td><td class="num">25</td></tr>
+          <tr><th scope="row"><i>2</i>A broken service to investigate</th><td class="num">11</td><td class="num">50</td></tr>
+          <tr><th scope="row"><i>3</i>Log parser, redaction, sandbox</th><td class="num">8</td><td class="num">45</td></tr>
+          <tr><th scope="row"><i>4</i>The agent and its report</th><td class="num">15</td><td class="num">70</td></tr>
+          <tr><th scope="row"><i>5</i>API and web page</th><td class="num">9</td><td class="num">60</td></tr>
+          <tr><th scope="row"><i>6</i>Live log watching</th><td class="num">7</td><td class="num">45</td></tr>
+          <tr><th scope="row"><i>7</i>Follow-up questions and voice</th><td class="num">7</td><td class="num">40</td></tr>
+          <tr><th scope="row"><i>8</i>Evaluation and demo</th><td class="num">6</td><td class="num">45</td></tr>
+          <tr><th scope="row"><i>9</i>Optional extras</th><td class="num">5</td><td class="num">–</td></tr>
+        </tbody>
+      </table>
+      <p class="small">Phases 2 and 3 run side by side: about 335 minutes in total.</p>
+    </div>
+  </section>
+
+  <section class="wrap rules" aria-labelledby="rules">
+    <h2 id="rules">It only reads. <span class="muted">Four rules I set in the spec.</span></h2>
+    <dl>
+      <div><dt>Never applies a fix</dt><dd>The patch is a proposal. Reviewing and merging it stays with you.</dd></div>
+      <div><dt>Hides secrets first</dt><dd>Passwords and tokens in the logs are blacked out before a model sees them.</dd></div>
+      <div><dt>Treats logs as data</dt><dd>Text inside a log line is evidence, never an instruction to follow.</dd></div>
+      <div><dt>Admits when nothing is wrong</dt><dd>If a log has no error, the report says so instead of inventing one.</dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap team" aria-labelledby="team">
+    <h2 id="team">Built by three. <span class="muted">At the <a href="https://luma.com/spacexai-vienna">Grok Build Hackathon Vienna</a>, December 18, 2026.</span></h2>
+    <ul>
+      <li><a href="https://www.linkedin.com/in/danylo-merezhko/"><b>Danylo Merezhko</b><span>LinkedIn</span></a></li>
+      <li><a href="https://www.linkedin.com/in/dmitry-snegur/"><b>Dmitry Snegur</b><span>LinkedIn</span></a></li>
+      <li><a href="https://www.linkedin.com/in/rakhmedov/"><b>Rustam Akhmedov</b><span>LinkedIn</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>Runs on Grok, LiveKit and Mazed Percept-1.</p>
+  <p><a href="https://rustamakhmedov.github.io/portfolio/">Portfolio</a> <a href="https://github.com/RustamAkhmedov">GitHub</a></p>
+</footer>
+<script src="main.js" defer></script>
+</body>
+</html>
